@@ -46,6 +46,18 @@ export const AdminLayout = () => {
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: 'var(--bg-main)' }}>
+      <a href="#admin-main-content" className="skip-link">
+        Bỏ qua tới nội dung quản trị
+      </a>
+
+      {/* Mobile Sidebar Backdrop */}
+      {sidebarOpen && (
+        <div
+          className="admin-sidebar-backdrop"
+          onClick={() => setSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
       
       {/* Sidebar */}
       <aside
@@ -75,6 +87,7 @@ export const AdminLayout = () => {
             <button
               className="admin-close-btn"
               onClick={() => setSidebarOpen(false)}
+              aria-label="Đóng thanh điều hướng"
               style={{ display: 'none', color: 'var(--text-muted)' }}
             >
               <X size={20} />
@@ -160,15 +173,19 @@ export const AdminLayout = () => {
             zIndex: 100,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
             <button
               className="admin-menu-toggle"
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              style={{ display: 'none', color: 'var(--text-main)', padding: '6px' }}
+              aria-label="Mở menu quản trị"
+              aria-expanded={sidebarOpen}
+              style={{ display: 'none', color: 'var(--text-main)', padding: '6px', flexShrink: 0 }}
             >
               <Menu size={22} />
             </button>
-            <span style={{ fontSize: '1.05rem', fontWeight: 700 }}>Khu Vực Quản Trị Hệ Thống</span>
+            <span style={{ fontSize: '1.05rem', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              Khu Vực Quản Trị
+            </span>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
@@ -200,13 +217,24 @@ export const AdminLayout = () => {
         </header>
 
         {/* Content Outlet */}
-        <main style={{ flex: 1, padding: '32px 28px' }}>
+        <main id="admin-main-content" tabIndex={-1} className="admin-main-content" style={{ flex: 1, padding: 'clamp(18px, 3vw, 32px) clamp(16px, 3vw, 28px)' }}>
           <Outlet />
         </main>
       </div>
 
       <style>{`
+        .admin-sidebar-backdrop {
+          display: none;
+        }
         @media (max-width: 992px) {
+          .admin-sidebar-backdrop {
+            display: block;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(2px);
+            z-index: 190;
+          }
           .admin-sidebar {
             position: fixed !important;
             left: 0;

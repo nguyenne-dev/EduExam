@@ -91,7 +91,7 @@
   --kbd-text: #1e293b;
 
   --grid-dot-color: rgba(15, 23, 42, 0.045);
-  --body-ambient: radial-gradient(ellipse 70% 35% at 50% -5%, rgba(225, 27, 34, 0.035), transparent 60%);
+  --body-ambient: radial-gradient(ellipse 75% 40% at 50% -10%, rgba(225, 27, 34, 0.045), transparent 65%);
 }
 
 /* Dark Theme Variables (Signature Deep Obsidian & Cyber Slate) */
@@ -179,11 +179,33 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   transition: background-color var(--transition-normal), color var(--transition-normal);
-  background-image: 
-    radial-gradient(var(--grid-dot-color) 1.2px, transparent 1.2px),
-    var(--body-ambient);
-  background-size: 28px 28px, 100% 100%;
-  background-attachment: fixed;
+  background-image: var(--body-ambient);
+  background-repeat: no-repeat;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 2px solid var(--primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 14px;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -252,6 +274,29 @@ img, svg {
 .text-muted { color: var(--text-muted); }
 .text-subtle { color: var(--text-subtle); }
 .text-center { text-align: center; }
+
+/* Clean typographic section eyebrow (replaces generic Sparkles pill badges) */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.section-eyebrow::before {
+  content: '';
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--primary);
+  display: inline-block;
+}
 
 /* KBD Shortcut Tag */
 .kbd-key {
@@ -344,11 +389,20 @@ img, svg {
   font-weight: 600;
   font-size: 0.925rem;
   border-radius: var(--radius-md);
-  transition: background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), filter var(--transition-fast);
+  transition: transform 140ms ease, background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), filter var(--transition-fast);
   white-space: nowrap;
   user-select: none;
   position: relative;
   overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+  .btn:not(:disabled):active {
+    transform: translateY(1px) scale(0.985);
+  }
 }
 
 .btn-primary {
@@ -729,12 +783,12 @@ img, svg {
   }
 }
 
-/* 2. Dưới 768px (từ 601px đến 768px):
-   - Text Logo: VẪN HIỂN THỊ ĐẦY ĐỦ (dưới 600 mới ẩn tên brand)
+/* 2. Dưới 768px (từ 641px đến 768px):
+   - Text Logo: VẪN HIỂN THỊ ĐẦY ĐỦ
    - Text Tên: ẨN ĐI, CHỈ HIỂN THỊ AVATAR (kèm mũi tên chevron)
    - Nav links: Icon dock hiện nền, icon to cách nhau xa thoáng đãng (gap: 10px)
    - Chế độ sáng tối: Hiển thị trên topbar */
-@media (min-width: 601px) and (max-width: 768px) {
+@media (min-width: 641px) and (max-width: 768px) {
   .nav-logo-text {
     display: flex !important;
   }
@@ -742,7 +796,7 @@ img, svg {
     display: none !important;
   }
   .desktop-nav {
-    gap: 10px !important;
+    gap: 8px !important;
   }
   .desktop-nav .nav-link-item {
     padding: 8px 11px !important;
@@ -787,68 +841,10 @@ img, svg {
   }
 }
 
-/* 3. Dưới 600px (từ 401px đến 600px):
-   - Text Logo: ẨN TÊN BRAND (chỉ còn emblem)
-   - User: Chỉ hiển thị avatar (kèm mũi tên chevron)
-   - Nav links: Icon dock hiện nền thoáng đãng (gap: 8px)
-   - Chế độ sáng tối: Hiển thị trên topbar */
-@media (min-width: 401px) and (max-width: 600px) {
-  .nav-logo-text {
-    display: none !important;
-  }
-  .nav-logo-theme-toggle {
-    display: none !important;
-  }
-  .desktop-nav {
-    display: flex !important;
-    gap: 8px !important;
-  }
-  .desktop-nav .nav-link-item {
-    padding: 7px 10px !important;
-    gap: 0 !important;
-    background: var(--bg-subtle) !important;
-    border: 1px solid var(--border-subtle) !important;
-    border-radius: var(--radius-full) !important;
-  }
-  .desktop-nav .nav-link-item.active {
-    background: var(--primary-light) !important;
-    border-color: var(--primary) !important;
-    color: var(--primary) !important;
-  }
-  .desktop-nav .nav-link-item svg,
-  .desktop-nav .nav-link-item .nav-link-icon {
-    display: block !important;
-  }
-  .desktop-nav .nav-link-text {
-    display: none !important;
-  }
-  .nav-theme-toggle {
-    display: inline-flex !important;
-  }
-  .nav-user-name {
-    display: none !important;
-  }
-  .nav-user-chevron {
-    display: inline-block !important;
-  }
-  .nav-user-btn {
-    padding: 3px 8px 3px 3px !important;
-    border-radius: var(--radius-full) !important;
-    gap: 4px !important;
-    background: var(--bg-surface) !important;
-    border: 1px solid var(--border-card) !important;
-  }
-  .mobile-center-hub {
-    display: none !important;
-  }
-}
-
-/* 4. Dưới 400px (<= 400px):
-   "Dưới 400 bao nhiêu đó hay 400 thì mới cho hub ra chính giữa màn"
-   - Đóng icon nav ngang
-   - Cho hub ra CHÍNH GIỮA màn hình (giữa Logo và Avatar)
-   - Trái: Logo Emblem, Giữa: Menu Hub, Phải: Avatar kèm mũi tên */
-@media (max-width: 400px) {
+/* 3. Dưới 640px (<= 640px):
+   - Đóng icon nav ngang để tránh tràn ngang trên mobile khi đăng nhập/đăng xuất
+   - Đưa nút Menu hub ra giữa, giữ Logo bên trái và Avatar/Theme bên phải */
+@media (max-width: 640px) {
   .desktop-nav {
     display: none !important;
   }
@@ -868,6 +864,12 @@ img, svg {
   .nav-theme-toggle {
     display: none !important;
   }
+  .nav-admin-badge {
+    display: none !important;
+  }
+  .nav-auth-actions {
+    display: none !important;
+  }
   .nav-user-name {
     display: none !important;
   }
@@ -880,5 +882,52 @@ img, svg {
     gap: 4px !important;
     background: var(--bg-surface) !important;
     border: 1px solid var(--border-card) !important;
+  }
+}
+
+/* ==========================================================================
+   Quiz, Form & Responsive Helpers
+   ========================================================================== */
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.stats-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .quiz-grid-layout {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  .quiz-matrix-card {
+    position: static !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+  .stats-grid-3 {
+    grid-template-columns: 1fr !important;
+  }
+  .quiz-shortcut-hint {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -6,8 +6,11 @@ import Footer from '../components/common/Footer';
 export const UserLayout = () => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      <a href="#main-content" className="skip-link">
+        Bỏ qua tới nội dung chính
+      </a>
       <Navbar />
-      <main style={{ flex: 1, paddingTop: '20px' }}>
+      <main id="main-content" tabIndex={-1} style={{ flex: 1, paddingTop: '20px' }}>
         <Outlet />
       </main>
       <Footer />

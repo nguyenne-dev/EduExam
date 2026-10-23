@@ -44,15 +44,25 @@ export const Navbar = () => {
     setDropdownOpen(false);
   }, [location.pathname]);
 
-  // Close mobile menu on screen resize (> 400px)
+  // Close mobile menu on screen resize (> 640px) and Escape key
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 400) {
+      if (window.innerWidth > 640) {
         setMobileMenuOpen(false);
       }
     };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        setDropdownOpen(false);
+      }
+    };
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const handleLogout = () => {
@@ -159,6 +169,7 @@ export const Navbar = () => {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="mobile-hub-btn"
             aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu chính'}
+            aria-expanded={mobileMenuOpen}
             title="Menu điều hướng"
             style={{
               display: 'inline-flex',
@@ -223,6 +234,8 @@ export const Navbar = () => {
                 onClick={() => setDropdownOpen(!dropdownOpen)}
                 className="btn btn-secondary nav-user-btn"
                 title={user?.fullname}
+                aria-expanded={dropdownOpen}
+                aria-haspopup="menu"
                 style={{
                   padding: '4px 14px 4px 6px',
                   borderRadius: 'var(--radius-full)',
@@ -430,7 +443,7 @@ export const Navbar = () => {
               )}
             </div>
           ) : (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div className="nav-auth-actions" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Link to="/login" className="btn btn-secondary btn-sm" style={{ borderRadius: 'var(--radius-full)' }}>
                 Đăng nhập
               </Link>

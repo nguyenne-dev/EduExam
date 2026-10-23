@@ -41,6 +41,9 @@ export const Modal = ({ isOpen, onClose, title, children, maxWidth = '540px' }) 
     >
       <div
         className="glass-card"
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
         style={{
           width: '100%',
           maxWidth,
@@ -68,7 +71,8 @@ export const Modal = ({ isOpen, onClose, title, children, maxWidth = '540px' }) 
           <button
             onClick={onClose}
             className="btn-icon btn-secondary"
-            style={{ width: '32px', height: '32px' }}
+            aria-label="Đóng hộp thoại"
+            style={{ width: '36px', height: '36px' }}
           >
             <X size={18} />
           </button>
