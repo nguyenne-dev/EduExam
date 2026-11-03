@@ -157,7 +157,7 @@ export const ResultPage = () => {
           backgroundColor: 'var(--bg-surface)',
           textAlign: 'center',
           position: 'relative',
-          padding: '48px 36px',
+          padding: 'clamp(28px, 5vw, 48px) clamp(18px, 4vw, 36px)',
           borderRadius: 'var(--radius-2xl)',
           boxShadow: 'var(--shadow-lg), var(--shadow-glow)'
         }}

@@ -316,7 +316,7 @@ export const QuizPage = () => {
         </div>
 
         {/* Timer, Focus Mode & Submit CTA */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
           {/* Zen Focus Mode Toggle */}
           <button
             onClick={toggleFocusMode}
@@ -439,19 +439,19 @@ export const QuizPage = () => {
         <div
           className="glass-card"
           style={{
-            padding: '36px',
+            padding: 'clamp(20px, 4vw, 36px)',
             backgroundColor: 'var(--bg-surface)',
             borderRadius: 'var(--radius-xl)',
             border: '1px solid var(--border-card)',
             boxShadow: 'var(--shadow-md)',
             display: 'flex',
             flexDirection: 'column',
-            gap: '28px',
+            gap: '24px',
           }}
         >
           {/* Top Bar of Question: Question # and Flag action */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '18px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '18px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
               <span
                 className="badge badge-primary"
                 style={{
@@ -483,7 +483,7 @@ export const QuizPage = () => {
                   {currentIndex + 1} / {totalQuestions}
                 </span>
               </span>
-              <span style={{ fontSize: '0.825rem', color: 'var(--text-subtle)' }}>
+              <span className="quiz-shortcut-hint" style={{ fontSize: '0.825rem', color: 'var(--text-subtle)' }}>
                 (Dùng phím <span className="kbd-key">A</span> <span className="kbd-key">B</span> <span className="kbd-key">C</span> <span className="kbd-key">D</span>)
               </span>
             </div>
@@ -519,10 +519,12 @@ export const QuizPage = () => {
               const isSelected = selectedKey === option.key;
 
               return (
-                <div
+                <button
+                  type="button"
                   key={option.key}
                   onClick={() => handleSelectAnswer(option.key)}
                   className={`tactile-option ${isSelected ? 'selected' : ''}`}
+                  style={{ width: '100%', textAlign: 'left' }}
                 >
                   {/* Key Badge */}
                   <div className="key-badge">
@@ -550,13 +552,13 @@ export const QuizPage = () => {
                       <Check size={16} />
                     </div>
                   )}
-                </div>
+                </button>
               );
             })}
           </div>
 
           {/* Bottom Navigation Controls */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--border-subtle)', paddingTop: '22px', marginTop: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', borderTop: '1px solid var(--border-subtle)', paddingTop: '22px', marginTop: '10px' }}>
             <button
               onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
               disabled={currentIndex === 0}
@@ -588,7 +590,7 @@ export const QuizPage = () => {
 
         {/* Right: Question Matrix Navigator */}
         <div
-          className="glass-card"
+          className="glass-card quiz-matrix-card"
           style={{
             padding: '24px',
             backgroundColor: 'var(--bg-surface)',
@@ -774,7 +776,7 @@ export const QuizPage = () => {
           )}
 
           {/* Review Stats Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', textAlign: 'center' }}>
+          <div className="stats-grid-3" style={{ textAlign: 'center' }}>
             <div style={{ padding: '14px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-subtle)' }}>
               <p style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--primary)' }}>{totalQuestions}</p>
               <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700 }}>TỔNG CÂU HỎI</p>
@@ -790,7 +792,7 @@ export const QuizPage = () => {
           </div>
 
           {/* Modal Actions */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '12px', borderTop: '1px solid var(--border-subtle)', paddingTop: '18px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap', gap: '12px', borderTop: '1px solid var(--border-subtle)', paddingTop: '18px' }}>
             {unansweredCount > 0 ? (
               <>
                 <button

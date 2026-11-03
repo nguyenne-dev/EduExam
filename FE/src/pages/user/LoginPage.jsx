@@ -46,7 +46,7 @@ export const LoginPage = () => {
         style={{
           width: '100%',
           maxWidth: '460px',
-          padding: '44px 38px',
+          padding: 'clamp(26px, 5vw, 44px) clamp(20px, 5vw, 38px)',
           backgroundColor: 'var(--bg-surface)',
           borderRadius: 'var(--radius-2xl)',
           boxShadow: 'var(--shadow-lg), var(--shadow-glow)'
@@ -106,6 +106,7 @@ export const LoginPage = () => {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                 style={{
                   position: 'absolute',
                   right: '14px',

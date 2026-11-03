@@ -363,7 +363,7 @@ export const AdminSubmissionsPage = () => {
 
       {/* Analytics Breakdown: Score Distribution & Topic Breakdown */}
       {stats && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))', gap: '20px' }}>
           
           {/* Box 1: Score Distribution */}
           <div className="glass-card" style={{ padding: '22px 24px', backgroundColor: 'var(--bg-surface)' }}>

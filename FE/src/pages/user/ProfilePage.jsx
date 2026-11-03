@@ -100,7 +100,7 @@ export const ProfilePage = () => {
       </div>
 
       {/* Form Card */}
-      <div className="glass-card" style={{ padding: '36px', backgroundColor: 'var(--bg-surface)' }}>
+      <div className="glass-card" style={{ padding: 'clamp(22px, 4vw, 36px)', backgroundColor: 'var(--bg-surface)' }}>
         <form onSubmit={handleUpdateProfile}>
           
           {/* Email (Read Only) */}
@@ -136,7 +136,7 @@ export const ProfilePage = () => {
           </div>
 
           {/* Gender & DOB row */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+          <div className="form-grid-2">
             <div className="form-group">
               <label className="form-label">Giới tính</label>
               <select
