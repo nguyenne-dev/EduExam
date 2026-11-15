@@ -15,12 +15,7 @@ import {
   TrendingUp,
   Activity,
   Award,
-  CheckCircle2,
-  Clock,
-  Sparkles,
-  BarChart3,
-  Flame,
-  FileSpreadsheet
+  Clock
 } from 'lucide-react';
 
 export const AdminDashboardPage = () => {
@@ -79,7 +74,7 @@ export const AdminDashboardPage = () => {
       <div
         className="bento-card"
         style={{
-          padding: '32px 36px',
+          padding: 'clamp(22px, 4vw, 32px) clamp(20px, 4vw, 36px)',
           background: 'linear-gradient(135deg, var(--primary-light) 0%, rgba(225, 27, 34, 0.04) 100%)',
           border: '1px solid var(--border-hover)',
           borderRadius: 'var(--radius-2xl)',
@@ -92,11 +87,9 @@ export const AdminDashboardPage = () => {
         }}
       >
         <div>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '4px 12px', borderRadius: 'var(--radius-full)', backgroundColor: 'var(--primary-light)', color: 'var(--primary)', fontWeight: 800, fontSize: '0.75rem', marginBottom: '12px', border: '1px solid var(--border-hover)' }}>
-            <Sparkles size={14} /> LIVE COMMAND CENTER
-          </div>
-          <h1 style={{ fontSize: '2.1rem', fontWeight: 900, marginBottom: '6px', letterSpacing: '-0.03em' }}>
-            Bảng Điều Khiển Quản Trị
+          <span className="section-eyebrow">Quản trị hệ thống</span>
+          <h1 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.1rem)', fontWeight: 900, marginBottom: '6px', letterSpacing: '-0.03em' }}>
+            Bảng điều khiển quản trị
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', maxWidth: '600px' }}>
             Giám sát thời gian thực số liệu thí sinh, phân bổ bài thi và quản lý ngân hàng câu hỏi khảo thí toàn hệ thống.
@@ -189,7 +182,7 @@ export const AdminDashboardPage = () => {
       </div>
 
       {/* Grid: Recent Topics & Recent Exam Attempts */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(360px, 100%), 1fr))', gap: '24px' }}>
         
         {/* Box 1: Recent Topics */}
         <div className="bento-card" style={{ padding: '28px' }}>

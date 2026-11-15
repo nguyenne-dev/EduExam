@@ -1,94 +1,79 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Target, Zap, Shield, Heart, ArrowRight, BookOpen, Users } from 'lucide-react';
+import { ShieldCheck, Layers, BarChart3, ArrowRight } from 'lucide-react';
 
 export const AboutPage = () => {
   return (
-    <div className="container" style={{ paddingBottom: '80px', maxWidth: '880px' }}>
-      
+    <div className="container" style={{ paddingBottom: '80px', maxWidth: '920px' }}>
       {/* Header */}
-      <div style={{ textAlign: 'center', margin: '30px 0 50px' }}>
-        <span className="badge badge-primary" style={{ marginBottom: '12px' }}>
-          <Sparkles size={14} /> VỀ CHÚNG TÔI
-        </span>
-        <h1 style={{ fontSize: '2.5rem', fontWeight: 800, marginBottom: '16px' }}>
-          Đổi Mới Trải Nghiệm <br />
-          <span className="gradient-text">Học Tập & Đánh Giá Năng Lực</span>
+      <div style={{ margin: '28px 0 44px' }}>
+        <span className="section-eyebrow">Giới thiệu</span>
+        <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.75rem)', fontWeight: 800, marginBottom: '14px', letterSpacing: '-0.03em' }}>
+          Hệ thống thi trắc nghiệm trực tuyến EduExam
         </h1>
-        <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: 1.7, maxWidth: '640px', margin: '0 auto' }}>
-          EduExam Platform được xây dựng với mục tiêu cung cấp một nền tảng thi trắc nghiệm trực tuyến chuẩn mực, nhanh chóng, chính xác và trực quan nhất cho mọi người học.
+        <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: 1.7, maxWidth: '660px' }}>
+          EduExam hỗ trợ người học luyện tập theo từng chủ đề, làm bài có đồng hồ tính thời gian và xem lại toàn bộ đáp án đúng sai ngay sau khi nộp bài.
         </p>
       </div>
 
-      {/* Mission & Vision Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginBottom: '60px' }}>
-        <div className="glass-card" style={{ padding: '32px', backgroundColor: 'var(--bg-surface)' }}>
-          <div style={{ width: '48px', height: '48px', borderRadius: '14px', backgroundColor: 'var(--primary-light)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
-            <Target size={24} />
+      {/* Key Capabilities */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: '20px', marginBottom: '48px' }}>
+        <div className="glass-card" style={{ padding: '28px', backgroundColor: 'var(--bg-surface)' }}>
+          <div style={{ width: '42px', height: '42px', borderRadius: '12px', backgroundColor: 'var(--primary-light)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
+            <ShieldCheck size={22} />
           </div>
-          <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '12px' }}>Sứ Mệnh</h3>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: 1.6 }}>
-            Cung cấp công cụ ôn luyện, tự kiểm tra kiến thức hiệu quả và không giới hạn, giúp người học phát hiện lỗ hổng và nâng cao trình độ từng ngày.
+          <h2 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '8px' }}>Chấm điểm phía máy chủ</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.925rem', lineHeight: 1.6 }}>
+            Trình duyệt chỉ gửi danh sách lựa chọn của thí sinh; máy chủ trực tiếp đối chiếu đáp án chuẩn để tính điểm và ghi nhận thời lượng làm bài.
           </p>
         </div>
 
-        <div className="glass-card" style={{ padding: '32px', backgroundColor: 'var(--bg-surface)' }}>
-          <div style={{ width: '48px', height: '48px', borderRadius: '14px', backgroundColor: 'var(--info-bg)', color: 'var(--info)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
-            <Zap size={24} />
+        <div className="glass-card" style={{ padding: '28px', backgroundColor: 'var(--bg-surface)' }}>
+          <div style={{ width: '42px', height: '42px', borderRadius: '12px', backgroundColor: 'var(--info-bg)', color: 'var(--info)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
+            <Layers size={22} />
           </div>
-          <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '12px' }}>Công Nghệ Tiên Tiến</h3>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: 1.6 }}>
-            Ứng dụng kiến trúc hiện đại, xử lý tức thì, giao diện tối ưu trên mọi kích thước màn hình và bảng thống kê kết quả trực quan.
+          <h2 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '8px' }}>Lưu nguyên vẹn bài làm</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.925rem', lineHeight: 1.6 }}>
+            Mỗi bài nộp lưu kèm bản sao nội dung câu hỏi và 4 phương án tại thời điểm thi, giúp xem lại lịch sử chính xác ngay cả khi đề gốc thay đổi.
           </p>
         </div>
-      </div>
 
-      {/* Core Values */}
-      <div className="glass-card" style={{ padding: '40px', backgroundColor: 'var(--bg-surface)', marginBottom: '50px' }}>
-        <h2 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: '24px', textAlign: 'center' }}>
-          Giá Trị Cốt Lõi
-        </h2>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '24px' }}>
-          <div>
-            <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--primary)', marginBottom: '8px' }}>
-              1. Minh Bạch & Chính Xác
-            </h4>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-              Mọi câu hỏi và đáp án đều được rà soát kỹ lưỡng, thuật toán chấm điểm tự động tức thời và rõ ràng.
-            </p>
+        <div className="glass-card" style={{ padding: '28px', backgroundColor: 'var(--bg-surface)' }}>
+          <div style={{ width: '42px', height: '42px', borderRadius: '12px', backgroundColor: 'var(--success-bg)', color: 'var(--success)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
+            <BarChart3 size={22} />
           </div>
-
-          <div>
-            <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--success)', marginBottom: '8px' }}>
-              2. Tối Ưu Trải Nghiệm
-            </h4>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-              Không quảng cáo phiền toái, tốc độ tải trang cực nhanh, giao diện thân thiện với mắt người dùng.
-            </p>
-          </div>
-
-          <div>
-            <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--warning)', marginBottom: '8px' }}>
-              3. Phát Triển Bền Vững
-            </h4>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-              Liên tục cập nhật thêm nhiều chủ đề mới và các tính năng hỗ trợ học tập đắc lực.
-            </p>
-          </div>
+          <h2 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '8px' }}>Thống kê & quản lý đề thi</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.925rem', lineHeight: 1.6 }}>
+            Người dùng theo dõi lịch sử điểm theo từng lần thi, còn quản trị viên quản lý chủ đề, câu hỏi và xem phổ điểm toàn hệ thống.
+          </p>
         </div>
       </div>
 
       {/* CTA Box */}
-      <div style={{ textAlign: 'center', padding: '20px' }}>
-        <h3 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '16px' }}>
-          Bắt đầu hành trình kiểm tra kiến thức của bạn ngay hôm nay!
-        </h3>
-        <Link to="/topics" className="btn btn-primary btn-lg">
-          Khám phá danh mục bài thi <ArrowRight size={18} />
+      <div
+        className="glass-card"
+        style={{
+          padding: '28px 32px',
+          backgroundColor: 'var(--bg-surface)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '18px',
+        }}
+      >
+        <div>
+          <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '4px' }}>
+            Chọn một chủ đề để bắt đầu làm bài
+          </h3>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.925rem' }}>
+            Xem danh sách các bộ câu hỏi hiện có và kiểm tra kết quả ngay sau khi hoàn thành.
+          </p>
+        </div>
+        <Link to="/topics" className="btn btn-primary">
+          Xem chủ đề thi <ArrowRight size={17} />
         </Link>
       </div>
-
     </div>
   );
 };

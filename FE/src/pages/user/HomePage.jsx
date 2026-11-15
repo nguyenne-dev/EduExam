@@ -2,25 +2,18 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { topicService } from '../../services/topicService';
 import { 
-  Sparkles, 
   ArrowRight, 
   CheckCircle2, 
   XCircle,
   X,
   RotateCcw,
-  Brain, 
   Zap, 
-  Trophy, 
-  Users, 
   BookOpen, 
   TrendingUp,
-  Award,
   Clock,
   ShieldCheck,
   Check,
-  Flame,
-  LayoutDashboard,
-  CheckSquare
+  LayoutDashboard
 } from 'lucide-react';
 import EduExamLogo from '../../components/common/EduExamLogo';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
@@ -53,95 +46,76 @@ export const HomePage = () => {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '90px', paddingBottom: '60px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '72px', paddingBottom: '60px' }}>
       
       {/* 1. Hero Section */}
-      <section className="container" style={{ paddingTop: '50px', paddingBottom: '20px' }}>
+      <section className="container" style={{ paddingTop: 'clamp(24px, 4vw, 48px)', paddingBottom: '16px' }}>
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
           alignItems: 'center',
-          gap: '60px',
+          gap: 'clamp(32px, 5vw, 56px)',
         }}>
           <div>
-            {/* Pill Tag */}
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '6px 18px',
-                borderRadius: 'var(--radius-full)',
-                backgroundColor: 'var(--primary-light)',
-                color: 'var(--primary)',
-                fontWeight: 700,
-                fontSize: '0.825rem',
-                marginBottom: '26px',
-                border: '1px solid var(--border-hover)',
-                boxShadow: 'var(--shadow-sm)'
-              }}
-            >
-              <Sparkles size={15} /> NỀN TẢNG KHẢO THÍ THẾ HỆ MỚI • 2026 EDITION
-            </div>
+            <span className="section-eyebrow">Thi trắc nghiệm trực tuyến</span>
 
-            <h1 style={{ fontSize: 'clamp(2.6rem, 5.2vw, 4.2rem)', fontWeight: 900, lineHeight: 1.12, marginBottom: '24px', letterSpacing: '-0.035em' }}>
-              Kiểm Tra Tri Thức, <br />
-              <span className="gradient-text">Bứt Phá Năng Lực</span> Cùng EduExam
+            <h1 style={{ fontSize: 'clamp(2.2rem, 4.6vw, 3.6rem)', fontWeight: 900, lineHeight: 1.12, marginBottom: '20px', letterSpacing: '-0.035em' }}>
+              Luyện tập và kiểm tra kiến thức theo từng chủ đề
             </h1>
 
-            <p style={{ fontSize: '1.15rem', color: 'var(--text-muted)', lineHeight: 1.75, marginBottom: '36px', maxWidth: '540px' }}>
-              Trải nghiệm khảo thí trắc nghiệm chuẩn EdTech: giao diện tương tác ổn định không giật nảy, đồng hồ đếm ngược trực quan, phím tắt tốc độ cao và bảng phân tích điểm tức thì.
+            <p style={{ fontSize: '1.08rem', color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '32px', maxWidth: '540px' }}>
+              Chọn bộ đề theo môn học, làm bài với đồng hồ tính giờ và phím tắt, sau đó xem lại chi tiết từng câu đúng sai ngay khi nộp bài.
             </p>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
               <Link to="/topics" className="btn btn-primary btn-lg" style={{ borderRadius: 'var(--radius-full)' }}>
-                Bắt đầu làm bài ngay <ArrowRight size={20} />
+                Chọn chủ đề thi <ArrowRight size={19} />
               </Link>
               <Link to="/about" className="btn btn-secondary btn-lg" style={{ borderRadius: 'var(--radius-full)' }}>
-                Khám phá hệ sinh thái
+                Xem cách hoạt động
               </Link>
             </div>
 
             {/* Micro checklist */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '28px', marginTop: '44px', color: 'var(--text-muted)', fontSize: '0.925rem', fontWeight: 600 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '24px', marginTop: '36px', color: 'var(--text-muted)', fontSize: '0.9rem', fontWeight: 600 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <CheckCircle2 size={18} color="var(--success)" /> Miễn phí 100%
+                <CheckCircle2 size={17} color="var(--success)" /> Chấm điểm trên máy chủ
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <CheckCircle2 size={18} color="var(--success)" /> Chấm điểm tức thì
+                <CheckCircle2 size={17} color="var(--success)" /> Lưu lịch sử từng lần làm
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <CheckCircle2 size={18} color="var(--success)" /> Bảng phân tích chi tiết
+                <CheckCircle2 size={17} color="var(--success)" /> Xem lại đáp án chi tiết
               </div>
             </div>
           </div>
 
-          {/* Hero Visual Card: Interactive Live Micro-Challenge (ZERO BOUNCE) */}
+          {/* Hero Visual Card: Interactive Sample Question */}
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <div
               className="bento-card"
               style={{
                 width: '100%',
                 maxWidth: '500px',
-                padding: '36px',
+                padding: 'clamp(20px, 4vw, 32px)',
                 borderRadius: 'var(--radius-2xl)',
-                background: 'linear-gradient(160deg, var(--bg-surface) 0%, var(--bg-card) 100%)',
+                background: 'var(--bg-surface)',
                 position: 'relative',
-                boxShadow: 'var(--shadow-lg), var(--shadow-glow)',
+                boxShadow: 'var(--shadow-lg)',
                 border: '1px solid var(--border-card)'
               }}
             >
               {/* Header inside hero card */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                  <EduExamLogo size={42} showText={false} />
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <EduExamLogo size={38} showText={false} />
                   <div>
-                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800 }}>Thử Thách Trực Quan</h3>
-                    <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Phản hồi ánh sáng mượt mà tức thì</p>
+                    <h3 style={{ fontSize: '1.05rem', fontWeight: 800 }}>Câu hỏi mẫu</h3>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Chọn một đáp án để kiểm tra nhanh</p>
                   </div>
                 </div>
-                <span className="badge badge-success">
-                  <Flame size={12} /> ĐANG LIVE
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-subtle)' }}>
+                  DEMO
                 </span>
               </div>
 
@@ -149,9 +123,8 @@ export const HomePage = () => {
               <div
                 style={{
                   backgroundColor: 'var(--bg-subtle)',
-                  padding: '22px',
+                  padding: '20px',
                   borderRadius: 'var(--radius-lg)',
-                  marginBottom: '22px',
                   border: '1px solid var(--border-subtle)'
                 }}
               >
@@ -208,10 +181,13 @@ export const HomePage = () => {
                     }
 
                     return (
-                      <div
+                      <button
+                        type="button"
                         key={opt.key}
                         onClick={() => handleHeroOptionClick(opt.key)}
                         style={{
+                          width: '100%',
+                          textAlign: 'left',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '12px',
@@ -254,7 +230,7 @@ export const HomePage = () => {
                             <X size={13} />
                           </div>
                         )}
-                      </div>
+                      </button>
                     );
                   })}
                 </div>
@@ -279,109 +255,58 @@ export const HomePage = () => {
                     </div>
                   )
                 ) : (
-                  <div style={{ marginTop: '14px', padding: '8px 12px', fontSize: '0.825rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Sparkles size={14} color="var(--primary)" /> Nhấp vào một đáp án để trải nghiệm phản hồi chấm điểm tức thì!
+                  <div style={{ marginTop: '14px', padding: '6px 4px', fontSize: '0.825rem', color: 'var(--text-muted)' }}>
+                    Chọn một phương án A, B hoặc C để kiểm tra phản hồi.
                   </div>
                 )}
               </div>
 
-              {/* Bottom stats inside hero card */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                <div style={{ padding: '14px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
-                  <p style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--primary)', letterSpacing: '-0.02em' }}>&lt; 5ms</p>
-                  <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>ĐỘ TRỄ PHẢN HỒI</p>
-                </div>
-                <div style={{ padding: '14px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
-                  <p style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--success)', letterSpacing: '-0.02em' }}>100%</p>
-                  <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>TỰ ĐỘNG CHẤM ĐIỂM</p>
-                </div>
-              </div>
-
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Platform Stats Bento Grid */}
+      {/* 2. Core Features Bento Grid */}
       <section className="container">
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '20px',
-          }}
-        >
-          <div className="bento-card" style={{ padding: '28px', textAlign: 'center' }}>
-            <div style={{ display: 'inline-flex', padding: '12px', borderRadius: '14px', backgroundColor: 'var(--primary-light)', color: 'var(--primary)', marginBottom: '14px' }}>
-              <BookOpen size={24} />
-            </div>
-            <h3 style={{ fontSize: '2.4rem', fontWeight: 900, letterSpacing: '-0.03em', marginBottom: '4px' }}>10+</h3>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.925rem', fontWeight: 600 }}>Chủ Đề Thi Chuyên Sâu</p>
-          </div>
-
-          <div className="bento-card" style={{ padding: '28px', textAlign: 'center' }}>
-            <div style={{ display: 'inline-flex', padding: '12px', borderRadius: '14px', backgroundColor: 'var(--info-bg)', color: 'var(--info)', marginBottom: '14px' }}>
-              <Zap size={24} />
-            </div>
-            <h3 style={{ fontSize: '2.4rem', fontWeight: 900, letterSpacing: '-0.03em', marginBottom: '4px' }}>500+</h3>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.925rem', fontWeight: 600 }}>Câu Hỏi Tuyển Chọn</p>
-          </div>
-
-          <div className="bento-card" style={{ padding: '28px', textAlign: 'center' }}>
-            <div style={{ display: 'inline-flex', padding: '12px', borderRadius: '14px', backgroundColor: 'var(--warning-bg)', color: 'var(--warning)', marginBottom: '14px' }}>
-              <Users size={24} />
-            </div>
-            <h3 style={{ fontSize: '2.4rem', fontWeight: 900, letterSpacing: '-0.03em', marginBottom: '4px' }}>1,000+</h3>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.925rem', fontWeight: 600 }}>Lượt Thi Thành Công</p>
-          </div>
-
-          <div className="bento-card" style={{ padding: '28px', textAlign: 'center' }}>
-            <div style={{ display: 'inline-flex', padding: '12px', borderRadius: '14px', backgroundColor: 'var(--success-bg)', color: 'var(--success)', marginBottom: '14px' }}>
-              <Trophy size={24} />
-            </div>
-            <h3 style={{ fontSize: '2.4rem', fontWeight: 900, letterSpacing: '-0.03em', marginBottom: '4px' }}>99.8%</h3>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.925rem', fontWeight: 600 }}>Độ Hài Lòng Trải Nghiệm</p>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Interactive Bento Grid Feature Showcase */}
-      <section className="container">
-        <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 50px' }}>
-          <span className="badge badge-primary" style={{ marginBottom: '12px' }}>CÔNG NGHỆ KHẢO THÍ BENTO</span>
-          <h2 style={{ fontSize: '2.5rem', fontWeight: 900, letterSpacing: '-0.03em' }}>Trải Nghiệm Khác Biệt Tại EduExam</h2>
-          <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', marginTop: '12px', lineHeight: 1.7 }}>
-            Kết hợp giữa công nghệ phản hồi tức thì và thiết kế tương tác gamified, giúp việc ôn luyện đạt hiệu quả cao nhất.
+        <div style={{ maxWidth: '640px', marginBottom: '36px' }}>
+          <span className="section-eyebrow">Tính năng chính</span>
+          <h2 style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.3rem)', fontWeight: 900, letterSpacing: '-0.03em' }}>
+            Làm bài, chấm điểm và theo dõi kết quả
+          </h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '1rem', marginTop: '10px', lineHeight: 1.65 }}>
+            Mỗi bài thi được tổ chức gọn theo từng bước: chọn đề, trả lời bằng chuột hoặc phím tắt, nộp bài và đối chiếu đáp án.
           </p>
         </div>
 
         <div className="bento-grid">
           {/* Bento 1: Quiz Engine (Col 8) */}
-          <div className="bento-card bento-col-8" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: '320px' }}>
+          <div className="bento-card bento-col-8" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: '280px' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
                 <div style={{ padding: '10px', borderRadius: '12px', backgroundColor: 'var(--primary-light)', color: 'var(--primary)' }}>
                   <Zap size={22} />
                 </div>
-                <span className="badge badge-primary">QUIZ RUNNER ENGINE</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-subtle)', textTransform: 'uppercase' }}>
+                  Phòng thi trực tuyến
+                </span>
               </div>
-              <h3 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: '12px' }}>
-                Tương Tác Phím Tắt & Ma Trận Câu Hỏi Thông Minh
+              <h3 style={{ fontSize: '1.45rem', fontWeight: 800, marginBottom: '10px' }}>
+                Phím tắt trả lời và ma trận câu hỏi
               </h3>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: 1.7, maxWidth: '580px' }}>
-                Làm bài với tốc độ ánh sáng: bạn có thể bấm phím <span className="kbd-key">A</span> <span className="kbd-key">B</span> <span className="kbd-key">C</span> <span className="kbd-key">D</span> trực tiếp trên bàn phím, dùng phím mũi tên chuyển câu, gắn cờ đánh dấu câu hỏi phân vân và theo dõi ma trận câu hỏi đa trạng thái.
+                Bấm phím <span className="kbd-key">A</span> <span className="kbd-key">B</span> <span className="kbd-key">C</span> <span className="kbd-key">D</span> để chọn đáp án, dùng mũi tên để chuyển câu và phím <span className="kbd-key">F</span> để gắn cờ câu cần xem lại trước khi nộp.
               </p>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '24px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginTop: '20px', flexWrap: 'wrap' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-main)' }}>
-                <span className="kbd-key">←</span> <span className="kbd-key">→</span> Chuyển câu hỏi
+                <span className="kbd-key">←</span> <span className="kbd-key">→</span> Chuyển câu
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-main)' }}>
-                <span className="kbd-key">F</span> Đánh dấu cờ
+                <span className="kbd-key">F</span> Gắn cờ
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-main)' }}>
-                <span className="kbd-key">A</span> <span className="kbd-key">B</span> <span className="kbd-key">C</span> <span className="kbd-key">D</span> Chọn đáp án
+                <span className="kbd-key">A</span>–<span className="kbd-key">D</span> Chọn đáp án
               </div>
             </div>
           </div>
@@ -392,21 +317,15 @@ export const HomePage = () => {
               <div style={{ display: 'inline-flex', padding: '10px', borderRadius: '12px', backgroundColor: 'var(--success-bg)', color: 'var(--success)', marginBottom: '16px' }}>
                 <TrendingUp size={22} />
               </div>
-              <h3 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '10px' }}>
-                Phân Tích Chi Tiết Từng Câu Hỏi
+              <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '10px' }}>
+                Chấm điểm trên máy chủ
               </h3>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                Không chỉ biết điểm số, bạn còn được đối chiếu đáp án đã chọn với đáp án chuẩn xác cùng bảng giải thích cặn kẽ để lấp đầy lỗ hổng kiến thức.
+                Máy chủ trực tiếp đối chiếu đáp án chuẩn, tính điểm và lưu bản sao đề thi (Snapshot) để bảo toàn lịch sử bài làm.
               </p>
             </div>
-            <div style={{ padding: '14px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-subtle)', marginTop: '20px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px' }}>
-                <span>Tỉ lệ chính xác mẫu</span>
-                <span style={{ color: 'var(--success)' }}>90%</span>
-              </div>
-              <div style={{ width: '100%', height: '6px', borderRadius: '3px', backgroundColor: 'var(--bg-muted)', overflow: 'hidden' }}>
-                <div style={{ width: '90%', height: '100%', backgroundColor: 'var(--success)', borderRadius: '3px' }} />
-              </div>
+            <div style={{ marginTop: '18px', fontSize: '0.825rem', fontWeight: 600, color: 'var(--success)' }}>
+              Ràng buộc trả lời đủ 100% câu hỏi khi nộp
             </div>
           </div>
 
@@ -416,16 +335,15 @@ export const HomePage = () => {
               <div style={{ display: 'inline-flex', padding: '10px', borderRadius: '12px', backgroundColor: 'var(--info-bg)', color: 'var(--info)', marginBottom: '16px' }}>
                 <LayoutDashboard size={22} />
               </div>
-              <h3 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '10px' }}>
-                Bảng Điều Khiển Quản Trị
+              <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '10px' }}>
+                Quản lý đề thi &amp; phổ điểm
               </h3>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                Hệ thống Admin Panel mạnh mẽ cho phép quản trị viên thêm ngân hàng câu hỏi, tổ chức danh mục chủ đề và theo dõi biểu đồ phổ điểm của thí sinh.
+                Trang quản trị hỗ trợ thêm chủ đề, quản lý câu hỏi và thống kê tỉ lệ đạt của thí sinh theo từng lần nộp bài.
               </p>
             </div>
-            <div style={{ marginTop: '20px', display: 'flex', gap: '8px' }}>
-              <span className="badge badge-info">Phổ điểm</span>
-              <span className="badge badge-primary">Xuất CSV/Excel</span>
+            <div style={{ marginTop: '18px', fontSize: '0.825rem', fontWeight: 600, color: 'var(--info)' }}>
+              Phân quyền rõ ràng User / Admin
             </div>
           </div>
 
@@ -436,35 +354,37 @@ export const HomePage = () => {
                 <div style={{ padding: '10px', borderRadius: '12px', backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
                   <ShieldCheck size={22} />
                 </div>
-                <span className="badge badge-warning">LỊCH SỬ THI BẢO MẬT</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-subtle)', textTransform: 'uppercase' }}>
+                  Tài khoản &amp; Lịch sử
+                </span>
               </div>
-              <h3 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: '12px' }}>
-                Lưu Trữ Kết Quả & Theo Dõi Tiến Trình Trọn Đời
+              <h3 style={{ fontSize: '1.45rem', fontWeight: 800, marginBottom: '10px' }}>
+                Lưu lịch sử và xem lại đáp án đúng sai
               </h3>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: 1.7, maxWidth: '600px' }}>
-                Tất cả các lần làm bài, mốc thời gian hoàn thành, thời lượng làm và tỉ lệ chính xác được ghi nhận an toàn vào hồ sơ cá nhân. Dễ dàng xem lại bài cũ bất cứ lúc nào.
+                Mọi lượt làm bài được lưu cùng thời lượng thực tế và phần giải thích từng câu để bạn tự kiểm tra lại những câu còn nhầm lẫn.
               </p>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginTop: '20px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginTop: '18px', flexWrap: 'wrap' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.875rem', color: 'var(--text-muted)' }}>
-                <CheckCircle2 size={16} color="var(--success)" /> Mã hóa JWT phiên đăng nhập
+                <CheckCircle2 size={16} color="var(--success)" /> Xác thực JWT &amp; Email
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.875rem', color: 'var(--text-muted)' }}>
-                <CheckCircle2 size={16} color="var(--success)" /> Xác thực Email 2 lớp
+                <CheckCircle2 size={16} color="var(--success)" /> Lọc câu đúng / câu sai khi xem lại
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Featured Topics */}
+      {/* 3. Featured Topics */}
       <section className="container">
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '36px', flexWrap: 'wrap', gap: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '32px', flexWrap: 'wrap', gap: '16px' }}>
           <div>
-            <span className="badge badge-primary" style={{ marginBottom: '10px' }}>BỘ ĐỀ CHỌN LỌC</span>
-            <h2 style={{ fontSize: '2.2rem', fontWeight: 900, letterSpacing: '-0.03em' }}>Chủ Đề Thi Nổi Bật</h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '1rem', marginTop: '6px' }}>Lựa chọn bài thi phù hợp với năng lực và mục tiêu của bạn</p>
+            <span className="section-eyebrow">Chủ đề hiện có</span>
+            <h2 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.2rem)', fontWeight: 900, letterSpacing: '-0.03em' }}>Chủ đề thi nổi bật</h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: '1rem', marginTop: '6px' }}>Chọn một bộ đề bên dưới để bắt đầu làm bài ngay</p>
           </div>
           <Link to="/topics" className="btn btn-outline" style={{ borderRadius: 'var(--radius-full)' }}>
             Xem tất cả chủ đề <ArrowRight size={16} />
@@ -472,17 +392,17 @@ export const HomePage = () => {
         </div>
 
         {loading ? (
-          <LoadingSpinner message="Đang tải danh sách chủ đề tuyển chọn..." />
+          <LoadingSpinner message="Đang tải danh sách chủ đề..." />
         ) : topics.length === 0 ? (
-          <div className="glass-card" style={{ padding: '50px', textAlign: 'center', color: 'var(--text-muted)' }}>
+          <div className="glass-card" style={{ padding: '44px', textAlign: 'center', color: 'var(--text-muted)' }}>
             Chưa có chủ đề nào được tạo.
           </div>
         ) : (
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-              gap: '24px',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))',
+              gap: '22px',
             }}
           >
             {topics.map((topic, index) => (
@@ -493,39 +413,40 @@ export const HomePage = () => {
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                  gap: '24px',
+                  gap: '20px',
                   backgroundColor: 'var(--bg-surface)'
                 }}
               >
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
                     <div style={{
-                      width: '46px',
-                      height: '46px',
-                      borderRadius: '14px',
+                      width: '44px',
+                      height: '44px',
+                      borderRadius: '12px',
                       background: index % 2 === 0 ? 'var(--primary-gradient)' : 'var(--accent-gradient)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       color: '#fff',
-                      boxShadow: '0 6px 14px rgba(0,0,0,0.15)'
                     }}>
-                      <BookOpen size={22} />
+                      <BookOpen size={20} />
                     </div>
-                    <span className="badge badge-primary">TRẮC NGHIỆM</span>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-subtle)' }}>
+                      #{String(index + 1).padStart(2, '0')}
+                    </span>
                   </div>
 
-                  <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '10px' }}>
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '8px' }}>
                     {topic.title}
                   </h3>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-                    {topic.description || 'Bài thi trắc nghiệm kiến thức tổng quát và chuyên sâu.'}
+                    {topic.description || 'Bài thi trắc nghiệm theo chủ đề.'}
                   </p>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--border-subtle)', paddingTop: '18px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--border-subtle)', paddingTop: '16px' }}>
                   <span style={{ fontSize: '0.85rem', color: 'var(--text-subtle)', fontWeight: 600 }}>
-                    Sẵn sàng thử thách
+                    Nộp bài chấm điểm ngay
                   </span>
                   <Link to={`/quiz/${topic._id}`} className="btn btn-primary btn-sm" style={{ borderRadius: 'var(--radius-full)' }}>
                     Làm bài ngay <ArrowRight size={14} />
@@ -537,49 +458,45 @@ export const HomePage = () => {
         )}
       </section>
 
-      {/* 5. CTA Bento Banner */}
+      {/* 4. Closing Banner */}
       <section className="container">
         <div
           className="bento-card"
           style={{
-            padding: '70px 40px',
+            padding: 'clamp(32px, 5vw, 56px) clamp(20px, 5vw, 40px)',
             background: 'var(--primary-gradient)',
             color: '#fff',
             borderRadius: 'var(--radius-2xl)',
-            textAlign: 'center',
-            boxShadow: 'var(--shadow-lg), var(--shadow-glow)',
-            position: 'relative',
-            overflow: 'hidden',
-            border: '1px solid rgba(255, 255, 255, 0.2)'
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '24px',
+            border: '1px solid rgba(255, 255, 255, 0.16)'
           }}
         >
-          {/* Ambient circles */}
-          <div style={{ position: 'absolute', top: '-50px', left: '-50px', width: '200px', height: '200px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.1)', filter: 'blur(40px)' }} />
-          <div style={{ position: 'absolute', bottom: '-50px', right: '-50px', width: '250px', height: '250px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.1)', filter: 'blur(50px)' }} />
-
-          <div style={{ position: 'relative', zIndex: 2, maxWidth: '640px', margin: '0 auto' }}>
-            <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: 900, color: '#fff', marginBottom: '18px', letterSpacing: '-0.03em' }}>
-              Sẵn Sàng Chinh Phục Kiến Thức?
+          <div style={{ maxWidth: '580px' }}>
+            <h2 style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.3rem)', fontWeight: 900, color: '#fff', marginBottom: '10px', letterSpacing: '-0.03em' }}>
+              Bắt đầu làm bài kiểm tra đầu tiên
             </h2>
-            <p style={{ fontSize: '1.15rem', opacity: 0.95, lineHeight: 1.7, marginBottom: '36px' }}>
-              Hàng trăm câu hỏi thú vị đang chờ bạn khám phá. Bắt đầu ngay hôm nay để khẳng định năng lực bản thân!
+            <p style={{ fontSize: '1.02rem', opacity: 0.92, lineHeight: 1.65 }}>
+              Xem toàn bộ danh mục chủ đề và theo dõi kết quả từng lần làm trong hồ sơ của bạn.
             </p>
-            <Link
-              to="/topics"
-              className="btn btn-lg"
-              style={{
-                backgroundColor: '#ffffff',
-                color: 'var(--primary)',
-                fontWeight: 800,
-                borderRadius: 'var(--radius-full)',
-                boxShadow: '0 10px 30px rgba(0, 0, 0, 0.25)',
-                padding: '16px 36px',
-                fontSize: '1.05rem'
-              }}
-            >
-              Khám Phá Các Đề Thi Ngay <ArrowRight size={20} />
-            </Link>
           </div>
+          <Link
+            to="/topics"
+            className="btn btn-lg"
+            style={{
+              backgroundColor: '#ffffff',
+              color: 'var(--primary)',
+              fontWeight: 800,
+              borderRadius: 'var(--radius-full)',
+              padding: '14px 28px',
+              fontSize: '1rem'
+            }}
+          >
+            Xem danh sách đề thi <ArrowRight size={18} />
+          </Link>
         </div>
       </section>
 

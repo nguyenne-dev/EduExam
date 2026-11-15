@@ -5,14 +5,9 @@ import {
   History, 
   Search, 
   Calendar, 
-  Trophy, 
   ArrowRight, 
   RotateCcw, 
-  BookOpen,
-  CheckCircle2,
-  Clock,
-  Sparkles,
-  Award
+  BookOpen
 } from 'lucide-react';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 
@@ -46,17 +41,15 @@ export const SubmissionsPage = () => {
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '20px', margin: '20px 0 36px' }}>
         <div>
-          <span className="badge badge-primary" style={{ marginBottom: '10px' }}>
-            <History size={14} /> TIẾN ĐỘ HỌC TẬP
-          </span>
-          <h1 style={{ fontSize: '2.4rem', fontWeight: 900, letterSpacing: '-0.03em' }}>Lịch Sử Khảo Thí</h1>
+          <span className="section-eyebrow">Tiến độ học tập</span>
+          <h1 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.4rem)', fontWeight: 900, letterSpacing: '-0.03em' }}>Lịch sử làm bài</h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '1rem', marginTop: '6px' }}>
             Theo dõi tất cả các bài kiểm tra trắc nghiệm bạn đã hoàn thành trên hệ thống
           </p>
         </div>
 
         {/* Search */}
-        <div style={{ position: 'relative', width: '300px' }}>
+        <div style={{ position: 'relative', width: '100%', maxWidth: '320px' }}>
           <Search size={18} color="var(--text-subtle)" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }} />
           <input
             type="text"

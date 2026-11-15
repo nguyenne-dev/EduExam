@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { topicService } from '../../services/topicService';
-import { Search, BookOpen, ArrowRight, Sparkles, Filter, Zap, Award } from 'lucide-react';
+import { Search, BookOpen, ArrowRight, Filter } from 'lucide-react';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 
 export const TopicsPage = () => {
@@ -31,40 +31,39 @@ export const TopicsPage = () => {
 
   return (
     <div className="container" style={{ paddingBottom: '70px', paddingTop: '20px' }}>
-      
-      {/* Header Banner */}
-      <div style={{ textAlign: 'center', maxWidth: '680px', margin: '30px auto 44px' }}>
-        <span className="badge badge-primary" style={{ marginBottom: '12px', padding: '6px 16px' }}>
-          <Sparkles size={14} /> NGÂN HÀNG KHẢO THÍ CHỌN LỌC
-        </span>
-        <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3rem)', fontWeight: 900, marginBottom: '14px', letterSpacing: '-0.03em' }}>
-          Khám Phá Các <span className="gradient-text">Bộ Đề Thi Trắc Nghiệm</span>
-        </h1>
-        <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: 1.7 }}>
-          Lựa chọn chủ đề bạn quan tâm, thử thách độ nhạy bén và nhận báo cáo phân tích điểm số chuẩn xác tức thì.
-        </p>
+      {/* Header */}
+      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '20px', margin: '24px 0 36px' }}>
+        <div style={{ maxWidth: '600px' }}>
+          <span className="section-eyebrow">Danh mục đề thi</span>
+          <h1 style={{ fontSize: 'clamp(1.9rem, 3.8vw, 2.6rem)', fontWeight: 900, marginBottom: '10px', letterSpacing: '-0.03em' }}>
+            Chủ đề thi trắc nghiệm
+          </h1>
+          <p style={{ color: 'var(--text-muted)', fontSize: '1rem', lineHeight: 1.65 }}>
+            Chọn chủ đề bạn muốn kiểm tra để vào phòng thi và xem kết quả ngay sau khi nộp bài.
+          </p>
+        </div>
 
         {/* Search Bar */}
-        <div style={{ position: 'relative', marginTop: '32px' }}>
+        <div style={{ position: 'relative', width: '100%', maxWidth: '340px' }}>
           <Search
-            size={20}
+            size={18}
             color="var(--text-subtle)"
-            style={{ position: 'absolute', left: '18px', top: '50%', transform: 'translateY(-50%)' }}
+            style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
           />
           <input
             type="text"
             className="form-input"
-            placeholder="Tìm kiếm chủ đề theo tên hoặc nội dung..."
+            aria-label="Tìm kiếm chủ đề thi"
+            placeholder="Tìm chủ đề theo tên hoặc nội dung..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             style={{
-              paddingLeft: '50px',
-              paddingRight: '20px',
-              height: '52px',
+              paddingLeft: '44px',
+              paddingRight: '16px',
+              height: '46px',
               borderRadius: 'var(--radius-full)',
-              fontSize: '1rem',
-              boxShadow: 'var(--shadow-md)',
-              backgroundColor: 'var(--bg-surface)'
+              fontSize: '0.95rem',
+              backgroundColor: 'var(--bg-surface)',
             }}
           />
         </div>
@@ -72,34 +71,34 @@ export const TopicsPage = () => {
 
       {/* Topics Grid */}
       {loading ? (
-        <LoadingSpinner message="Đang tải danh sách chủ đề khảo thí..." />
+        <LoadingSpinner message="Đang tải danh sách chủ đề..." />
       ) : filteredTopics.length === 0 ? (
         <div
           className="bento-card"
           style={{
-            padding: '60px 20px',
+            padding: '56px 20px',
             textAlign: 'center',
             backgroundColor: 'var(--bg-surface)',
-            maxWidth: '520px',
+            maxWidth: '500px',
             margin: '0 auto',
           }}
         >
           <div style={{
-            width: '60px',
-            height: '60px',
+            width: '56px',
+            height: '56px',
             borderRadius: '50%',
             backgroundColor: 'var(--bg-subtle)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
-            marginBottom: '16px',
-            color: 'var(--text-muted)'
+            marginBottom: '14px',
+            color: 'var(--text-muted)',
           }}>
-            <Filter size={28} />
+            <Filter size={24} />
           </div>
-          <h3 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '8px' }}>Không tìm thấy chủ đề phù hợp</h3>
+          <h3 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: '8px' }}>Không tìm thấy chủ đề phù hợp</h3>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginBottom: '20px' }}>
-            Không có kết quả nào khớp với từ khóa "{searchQuery}". Vui lòng thử từ khóa khác.
+            Không có kết quả nào khớp với từ khóa &ldquo;{searchQuery}&rdquo;.
           </p>
           <button
             onClick={() => setSearchQuery('')}
@@ -113,8 +112,8 @@ export const TopicsPage = () => {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-            gap: '24px',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))',
+            gap: '22px',
           }}
         >
           {filteredTopics.map((topic, index) => (
@@ -125,49 +124,50 @@ export const TopicsPage = () => {
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                gap: '22px',
-                backgroundColor: 'var(--bg-surface)'
+                gap: '20px',
+                backgroundColor: 'var(--bg-surface)',
+                padding: '26px',
               }}
             >
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
                   <div style={{
-                    width: '46px',
-                    height: '46px',
-                    borderRadius: '14px',
+                    width: '44px',
+                    height: '44px',
+                    borderRadius: '12px',
                     background: index % 2 === 0 ? 'var(--primary-gradient)' : 'var(--accent-gradient)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     color: '#fff',
-                    boxShadow: '0 6px 14px rgba(0,0,0,0.15)'
                   }}>
-                    <BookOpen size={22} />
+                    <BookOpen size={20} />
                   </div>
-                  <span className="badge badge-primary">TRẮC NGHIỆM</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-subtle)' }}>
+                    #{String(index + 1).padStart(2, '0')}
+                  </span>
                 </div>
 
-                <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '10px' }}>
+                <h2 style={{ fontSize: '1.22rem', fontWeight: 800, marginBottom: '8px' }}>
                   {topic.title}
-                </h3>
+                </h2>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-                  {topic.description || 'Bộ đề thi kiểm tra năng lực và củng cố kiến thức toàn diện.'}
+                  {topic.description || 'Bộ câu hỏi trắc nghiệm theo chủ đề.'}
                 </p>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--border-subtle)', paddingTop: '18px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--border-subtle)', paddingTop: '16px' }}>
                 <span style={{ fontSize: '0.825rem', color: 'var(--text-subtle)', fontWeight: 600 }}>
-                  Chấm điểm tức thì
+                  Nộp bài chấm điểm ngay
                 </span>
                 <Link to={`/quiz/${topic._id}`} className="btn btn-primary btn-sm" style={{ borderRadius: 'var(--radius-full)' }}>
-                  Bắt đầu làm bài <ArrowRight size={14} />
+                  Làm bài <ArrowRight size={14} />
                 </Link>
               </div>
             </div>
           ))}
         </div>
       )}
-
     </div>
   );
 };
