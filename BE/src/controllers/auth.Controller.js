@@ -5,13 +5,36 @@ const sendMail = require("../utils/sendMail");
 const { validateLogin } = require("../validators/authValidator");
 const { validateRegister } = require("../validators/authValidator");
 
-// Gửi mail xác nhận khi đăng ký
+const normalizeEmail = (email) => String(email || "").trim().toLowerCase();
+
+const resolveClientBaseUrl = (req) => {
+  const configured = process.env.CLIENT_URL
+    ? process.env.CLIENT_URL.split(",")
+        .map((url) => url.trim().replace(/\/$/, ""))
+        .filter(Boolean)
+    : [];
+
+  const reqOrigin = req?.headers?.origin
+    ? String(req.headers.origin).trim().replace(/\/$/, "")
+    : "";
+
+  if (reqOrigin && (configured.length === 0 || configured.includes(reqOrigin))) {
+    return reqOrigin;
+  }
+
+  const nonLocal = configured.find((u) => !/^https?:\/\/localhost(?::\d+)?$/i.test(u));
+  return nonLocal || configured[0] || "http://localhost:5173";
+};
+
+// Gửi mail xác nhận khi đăng ký (hoặc kích hoạt trực tiếp nếu cloud chặn SMTP)
 const sendVerifyMail = async (req, res) => {
   try {
-    const { fullname, email, password, gender, dob } = req.body;
+    const fullname = String(req.body.fullname || "").trim();
+    const email = normalizeEmail(req.body.email);
+    const { password, gender, dob } = req.body;
 
-    //  Validate input
-    const error = validateRegister(req.body);
+    // Validate input
+    const error = validateRegister({ fullname, email, password, gender, dob });
     if (error) {
       return res.status(400).json({ success: false, message: error });
     }
@@ -19,7 +42,7 @@ const sendVerifyMail = async (req, res) => {
     // Kiểm tra nếu email đã tồn tại
     const existing = await User.findOne({ email });
     if (existing) {
-      return res.status(400).json({ success: false, message: "Email is already in use." });
+      return res.status(400).json({ success: false, message: "Email đã được sử dụng." });
     }
 
     // Mã hoá mật khẩu và tạo token xác thực
@@ -27,23 +50,56 @@ const sendVerifyMail = async (req, res) => {
     const payload = { fullname, email, password: hashedPassword, gender, dob };
     const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "5m" });
 
-    const verifyLink = `${process.env.CLIENT_URL}/verify?token=${token}`;
+    const clientBaseUrl = resolveClientBaseUrl(req);
+    const verifyLink = `${clientBaseUrl}/verify?token=${token}`;
 
-    await sendMail(
+    const mailSent = await sendMail(
       email,
-      "Verify Your Email - EduExam Platform",
+      "Xác thực tài khoản - EduExam Platform",
       `
-        <h3>Hello ${fullname},</h3>
-        <p>Please click the link below to verify your account:</p>
-        <a href="${verifyLink}">${verifyLink}</a>
-        <p>This link will expire in 5 minutes.</p>
+        <h3>Xin chào ${fullname},</h3>
+        <p>Vui lòng nhấn vào liên kết bên dưới để kích hoạt tài khoản EduExam:</p>
+        <p><a href="${verifyLink}">${verifyLink}</a></p>
+        <p>Liên kết có hiệu lực trong 5 phút.</p>
       `
     );
 
-    res.json({ success: true, message: "Verification email sent. Please check your inbox." });
+    if (mailSent) {
+      return res.json({
+        success: true,
+        emailSent: true,
+        autoActivated: false,
+        message: "Email kích hoạt đã được gửi. Vui lòng kiểm tra hộp thư của bạn.",
+      });
+    }
+
+    if (process.env.REQUIRE_EMAIL_VERIFICATION === "true") {
+      return res.status(500).json({
+        success: false,
+        message: "Không thể gửi email xác thực lúc này. Vui lòng thử lại sau.",
+      });
+    }
+
+    // Fallback an toàn khi môi trường deploy (vd: Render free tier) chặn cổng SMTP
+    const newUser = new User({
+      fullname,
+      email,
+      password: hashedPassword,
+      gender,
+      dob,
+      status: "ACTIVE",
+    });
+    await newUser.save();
+
+    return res.status(201).json({
+      success: true,
+      emailSent: false,
+      autoActivated: true,
+      message: "Đăng ký thành công! Tài khoản đã được kích hoạt để bạn có thể đăng nhập ngay.",
+    });
   } catch (err) {
-    console.error("Error sending verification email:", err);
-    res.status(500).json({ success: false, message: "Failed to send verification email." });
+    console.error("Error in sendVerifyMail:", err);
+    return res.status(500).json({ success: false, message: "Đăng ký thất bại. Vui lòng thử lại sau." });
   }
 };
 
@@ -56,7 +112,8 @@ const verifyAndCreateUser = async (req, res) => {
     }
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    const { fullname, email, password, gender, dob } = decoded;
+    const { fullname, password, gender, dob } = decoded;
+    const email = normalizeEmail(decoded.email);
 
     const userExist = await User.findOne({ email });
     if (userExist) {
@@ -95,7 +152,8 @@ const verifyAndCreateUser = async (req, res) => {
 // Đăng nhập
 const login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const email = normalizeEmail(req.body.email);
+    const { password } = req.body;
 
     // Gọi hàm validate
     const errorMessage = validateLogin({ email, password });
@@ -296,7 +354,7 @@ const checkAuth = async (req, res) => {
 // Gửi email đặt lại mật khẩu
 const sendResetPasswordEmail = async (req, res) => {
   try {
-    const { email } = req.body;
+    const email = normalizeEmail(req.body.email);
     const existing = await User.findOne({ email });
     if (!existing) {
       return res.status(400).json({ success: false, message: "Tài khoản không tồn tại" });
@@ -305,7 +363,8 @@ const sendResetPasswordEmail = async (req, res) => {
     const payload = { userId: existing._id };
     const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "15m" });
 
-    const resetLink = `${process.env.CLIENT_URL || 'http://localhost:5173'}/reset-password?token=${token}`;
+    const clientBaseUrl = resolveClientBaseUrl(req);
+    const resetLink = `${clientBaseUrl}/reset-password?token=${token}`;
 
     const sent = await sendMail(
       email,

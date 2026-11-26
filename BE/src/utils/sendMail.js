@@ -1,28 +1,103 @@
 const nodemailer = require("nodemailer");
 require("dotenv").config();
 
+async function sendViaResend({ to, subject, html }) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return null;
+
+  const from = process.env.EMAIL_FROM || "EduExam Platform <onboarding@resend.dev>";
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ from, to: [to], subject, html }),
+    signal: AbortSignal.timeout(10000),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => res.statusText);
+    throw new Error(`Resend API error (${res.status}): ${errText}`);
+  }
+  return true;
+}
+
+async function sendViaBrevo({ to, subject, html }) {
+  const apiKey = process.env.BREVO_API_KEY;
+  if (!apiKey) return null;
+
+  const senderEmail = process.env.EMAIL_FROM || process.env.EMAIL_USER;
+  if (!senderEmail) {
+    throw new Error("BREVO_API_KEY is set but EMAIL_FROM / EMAIL_USER is missing");
+  }
+
+  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: {
+      "api-key": apiKey,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      sender: { name: "EduExam Platform", email: senderEmail },
+      to: [{ email: to }],
+      subject,
+      htmlContent: html,
+    }),
+    signal: AbortSignal.timeout(10000),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => res.statusText);
+    throw new Error(`Brevo API error (${res.status}): ${errText}`);
+  }
+  return true;
+}
+
 const sendMail = async (to, subject, htmlContent) => {
   try {
+    // 1. Prefer HTTPS Email APIs (never blocked on Render / cloud free tiers)
+    if (process.env.RESEND_API_KEY) {
+      await sendViaResend({ to, subject, html: htmlContent });
+      return true;
+    }
+
+    if (process.env.BREVO_API_KEY) {
+      await sendViaBrevo({ to, subject, html: htmlContent });
+      return true;
+    }
+
+    // 2. Fallback to SMTP (works locally or on hosts allowing outbound SMTP)
+    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+      console.warn("⚠️ Email credentials not configured; skipping SMTP send.");
+      return false;
+    }
+
     const transporter = nodemailer.createTransport({
-      service: "gmail",
+      host: process.env.SMTP_HOST || "smtp.gmail.com",
+      port: Number(process.env.SMTP_PORT || 465),
+      secure: process.env.SMTP_PORT ? Number(process.env.SMTP_PORT) === 465 : true,
       auth: {
-        user: process.env.EMAIL_USER,       // tài khoản Gmail
-        pass: process.env.EMAIL_PASS        // mật khẩu ứng dụng (app password)
-      }
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS,
+      },
+      connectionTimeout: 8000,
+      greetingTimeout: 8000,
+      socketTimeout: 10000,
     });
 
     const mailOptions = {
-      from: `"EduExam Platform" <${process.env.EMAIL_USER}>`, // tên người gửi
-      to,               // email người nhận
-      subject,          // tiêu đề
-      html: htmlContent // nội dung HTML
+      from: `"EduExam Platform" <${process.env.EMAIL_USER}>`,
+      to,
+      subject,
+      html: htmlContent,
     };
 
     const info = await transporter.sendMail(mailOptions);
-    console.log("📩 Email sent: ", info.response);
+    console.log("📩 Email sent:", info.response);
     return true;
   } catch (error) {
-    console.error("❌ Send mail error:", error);
+    console.error("❌ Send mail error:", error.message || error);
     return false;
   }
 };

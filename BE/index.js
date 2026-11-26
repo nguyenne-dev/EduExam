@@ -21,7 +21,7 @@ const app = express();
 // ==========================
 // Chỉ cho phép các domain được khai báo trong biến CLIENT_URL của .env
 const allowedOrigins = process.env.CLIENT_URL
-  ? process.env.CLIENT_URL.split(',').map((url) => url.trim().replace(/\/$/, ''))
+  ? process.env.CLIENT_URL.split(',').map((url) => url.trim().replace(/\/$/, '')).filter(Boolean)
   : [];
 
 const corsOptions = {
