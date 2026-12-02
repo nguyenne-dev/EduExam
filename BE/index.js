@@ -72,12 +72,14 @@ const topicRoutes = require('./src/routes/topic.Routes');
 const questionRoutes = require('./src/routes/question.Routes');
 const submissionRoutes = require('./src/routes/submission.Routes');
 const submissionAnswerRoutes = require('./src/routes/submissionAnswer.Routes');
+const contactRoutes = require('./src/routes/contact.Routes');
 
 app.use('/auth', authRoutes);
 app.use('/topic', topicRoutes);
 app.use('/question', questionRoutes);
 app.use('/submission', submissionRoutes);
 app.use('/submission-answer', submissionAnswerRoutes);
+app.use('/contact', contactRoutes);
 
 // Global Error Handler
 app.use((err, req, res, next) => {

@@ -1,18 +1,21 @@
 const nodemailer = require("nodemailer");
 require("dotenv").config();
 
-async function sendViaResend({ to, subject, html }) {
+async function sendViaResend({ to, subject, html, replyTo }) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return null;
 
   const from = process.env.EMAIL_FROM || "EduExam Platform <onboarding@resend.dev>";
+  const payload = { from, to: [to], subject, html };
+  if (replyTo) payload.reply_to = replyTo;
+
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ from, to: [to], subject, html }),
+    body: JSON.stringify(payload),
     signal: AbortSignal.timeout(10000),
   });
 
@@ -23,7 +26,7 @@ async function sendViaResend({ to, subject, html }) {
   return true;
 }
 
-async function sendViaBrevo({ to, subject, html }) {
+async function sendViaBrevo({ to, subject, html, replyTo }) {
   const apiKey = process.env.BREVO_API_KEY;
   if (!apiKey) return null;
 
@@ -32,18 +35,21 @@ async function sendViaBrevo({ to, subject, html }) {
     throw new Error("BREVO_API_KEY is set but EMAIL_FROM / EMAIL_USER is missing");
   }
 
+  const payload = {
+    sender: { name: "EduExam Platform", email: senderEmail },
+    to: [{ email: to }],
+    subject,
+    htmlContent: html,
+  };
+  if (replyTo) payload.replyTo = { email: replyTo };
+
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: {
       "api-key": apiKey,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      sender: { name: "EduExam Platform", email: senderEmail },
-      to: [{ email: to }],
-      subject,
-      htmlContent: html,
-    }),
+    body: JSON.stringify(payload),
     signal: AbortSignal.timeout(10000),
   });
 
@@ -54,16 +60,18 @@ async function sendViaBrevo({ to, subject, html }) {
   return true;
 }
 
-const sendMail = async (to, subject, htmlContent) => {
+const sendMail = async (to, subject, htmlContent, options = {}) => {
   try {
+    const { replyTo } = options;
+
     // 1. Prefer HTTPS Email APIs (never blocked on Render / cloud free tiers)
     if (process.env.RESEND_API_KEY) {
-      await sendViaResend({ to, subject, html: htmlContent });
+      await sendViaResend({ to, subject, html: htmlContent, replyTo });
       return true;
     }
 
     if (process.env.BREVO_API_KEY) {
-      await sendViaBrevo({ to, subject, html: htmlContent });
+      await sendViaBrevo({ to, subject, html: htmlContent, replyTo });
       return true;
     }
 
@@ -92,6 +100,7 @@ const sendMail = async (to, subject, htmlContent) => {
       subject,
       html: htmlContent,
     };
+    if (replyTo) mailOptions.replyTo = replyTo;
 
     const info = await transporter.sendMail(mailOptions);
     console.log("📩 Email sent:", info.response);
