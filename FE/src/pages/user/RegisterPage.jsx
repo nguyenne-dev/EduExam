@@ -11,7 +11,6 @@ import {
   EyeOff, 
   UserPlus, 
   CheckCircle2, 
-  Sparkles,
   ArrowRight,
   Send
 } from 'lucide-react';
@@ -29,11 +28,15 @@ export const RegisterPage = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [autoActivated, setAutoActivated] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!fullname || !email || !password || !gender || !dob) {
+    const trimmedName = fullname.trim();
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (!trimmedName || !normalizedEmail || !password || !gender || !dob) {
       addToast('Vui lòng điền đầy đủ tất cả thông tin', 'warning');
       return;
     }
@@ -50,16 +53,24 @@ export const RegisterPage = () => {
 
     try {
       setLoading(true);
-      await authService.register({
-        fullname,
-        email,
+      const res = await authService.register({
+        fullname: trimmedName,
+        email: normalizedEmail,
         password,
         gender,
         dob,
       });
 
+      const isDirectActive = Boolean(res?.autoActivated || res?.emailSent === false);
+      setAutoActivated(isDirectActive);
+      setEmail(normalizedEmail);
       setIsSuccess(true);
-      addToast('Email kích hoạt đã được gửi!', 'success');
+      addToast(
+        isDirectActive
+          ? 'Đăng ký thành công! Bạn có thể đăng nhập ngay.'
+          : 'Email kích hoạt đã được gửi!',
+        'success'
+      );
     } catch (err) {
       console.error('Register error:', err);
       addToast(err.message || 'Đăng ký thất bại. Vui lòng thử lại!', 'error');
@@ -75,7 +86,7 @@ export const RegisterPage = () => {
         style={{
           width: '100%',
           maxWidth: '520px',
-          padding: '40px 36px',
+          padding: 'clamp(26px, 5vw, 40px) clamp(20px, 5vw, 36px)',
           backgroundColor: 'var(--bg-surface)',
         }}
       >
@@ -95,20 +106,28 @@ export const RegisterPage = () => {
                 border: '1px solid var(--success-border)',
               }}
             >
-              <Send size={32} />
+              {autoActivated ? <CheckCircle2 size={32} /> : <Send size={32} />}
             </div>
 
             <h2 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: '12px' }}>
-              Kiểm Tra Hộp Thư Email Của Bạn
+              {autoActivated ? 'Đăng Ký Thành Công!' : 'Kiểm Tra Hộp Thư Email Của Bạn'}
             </h2>
 
             <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '28px' }}>
-              Chúng tôi đã gửi một liên kết xác thực đến <strong>{email}</strong>. Vui lòng nhấp vào liên kết trong email để kích hoạt tài khoản của bạn (hết hạn sau 5 phút).
+              {autoActivated ? (
+                <>
+                  Tài khoản <strong>{email}</strong> đã được tạo và kích hoạt sẵn sàng. Bạn có thể đăng nhập ngay để bắt đầu làm bài thi.
+                </>
+              ) : (
+                <>
+                  Chúng tôi đã gửi một liên kết xác thực đến <strong>{email}</strong>. Vui lòng nhấp vào liên kết trong email để kích hoạt tài khoản của bạn (hết hạn sau 5 phút).
+                </>
+              )}
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <Link to="/login" className="btn btn-primary" style={{ width: '100%' }}>
-                Quay lại trang Đăng nhập
+                {autoActivated ? 'Đăng nhập ngay' : 'Quay lại trang Đăng nhập'}
               </Link>
             </div>
           </div>
@@ -158,7 +177,7 @@ export const RegisterPage = () => {
               </div>
 
               {/* Gender & DOB row */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+              <div className="form-grid-2">
                 <div className="form-group">
                   <label className="form-label">Giới tính</label>
                   <select
@@ -204,6 +223,7 @@ export const RegisterPage = () => {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                     style={{
                       position: 'absolute',
                       right: '12px',
@@ -240,7 +260,7 @@ export const RegisterPage = () => {
                 style={{ width: '100%', padding: '14px', borderRadius: 'var(--radius-md)', fontSize: '1rem', marginTop: '12px' }}
                 disabled={loading}
               >
-                <UserPlus size={18} /> {loading ? 'Đang gửi mã kích hoạt...' : 'Tạo Tài Khoản'}
+                <UserPlus size={18} /> {loading ? 'Đang xử lý đăng ký...' : 'Tạo Tài Khoản'}
               </button>
             </form>
 
