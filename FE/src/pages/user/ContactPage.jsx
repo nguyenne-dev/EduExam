@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useToast } from '../../components/common/Toast';
+import { contactService } from '../../services/contactService';
 import { Mail, Send, MapPin, CheckCircle2, Clock } from 'lucide-react';
 
 export const ContactPage = () => {
@@ -8,27 +9,46 @@ export const ContactPage = () => {
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [resultInfo, setResultInfo] = useState(null);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!fullname.trim() || !email.trim() || !message.trim()) {
+    const trimmedName = fullname.trim();
+    const trimmedEmail = email.trim().toLowerCase();
+    const trimmedSubject = subject.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
       addToast('Vui lòng điền đầy đủ họ tên, email và nội dung', 'warning');
       return;
     }
 
-    const mailSubject = encodeURIComponent(subject.trim() || `[EduExam] Góp ý từ ${fullname.trim()}`);
-    const mailBody = encodeURIComponent(
-      `Người gửi: ${fullname.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
-    );
-    window.location.href = `mailto:nguyenne.dev@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+    try {
+      setLoading(true);
+      const res = await contactService.submit({
+        fullname: trimmedName,
+        email: trimmedEmail,
+        subject: trimmedSubject,
+        message: trimmedMessage,
+      });
 
-    setSubmitted(true);
-    addToast('Đã mở ứng dụng email để gửi góp ý', 'success');
-    setFullname('');
-    setEmail('');
-    setSubject('');
-    setMessage('');
+      setResultInfo({
+        email: trimmedEmail,
+        subject: trimmedSubject || 'Góp ý / Hỗ trợ EduExam',
+        replyEmailSent: Boolean(res?.replyEmailSent),
+      });
+      addToast(res?.message || 'Đã gửi phản hồi thành công!', 'success');
+      setFullname('');
+      setEmail('');
+      setSubject('');
+      setMessage('');
+    } catch (err) {
+      console.error('Submit contact error:', err);
+      addToast(err.message || 'Không thể gửi phản hồi lúc này. Vui lòng thử lại sau.', 'error');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -96,17 +116,27 @@ export const ContactPage = () => {
 
         {/* Right: Contact Form */}
         <div className="glass-card" style={{ padding: 'clamp(22px, 4vw, 32px)', backgroundColor: 'var(--bg-surface)' }}>
-          {submitted ? (
+          {resultInfo ? (
             <div style={{ textAlign: 'center', padding: '24px 10px' }}>
               <div style={{ width: '56px', height: '56px', borderRadius: '50%', backgroundColor: 'var(--success-bg)', color: 'var(--success)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
                 <CheckCircle2 size={28} />
               </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '8px' }}>Đã chuẩn bị email</h3>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '8px' }}>
+                Đã tiếp nhận phản hồi
+              </h3>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.925rem', lineHeight: 1.6, marginBottom: '20px' }}>
-                Ứng dụng gửi thư trên thiết bị đã được mở với nội dung của bạn. Bạn cũng có thể gửi trực tiếp tới nguyenne.dev@gmail.com.
+                {resultInfo.replyEmailSent ? (
+                  <>
+                    Chúng tôi đã ghi nhận chủ đề <strong>{resultInfo.subject}</strong> và gửi email xác nhận tự động tới <strong>{resultInfo.email}</strong>.
+                  </>
+                ) : (
+                  <>
+                    Phản hồi của bạn (<strong>{resultInfo.subject}</strong>) đã được lưu trên hệ thống. Hiện máy chủ chưa gửi được email xác nhận tự động, đội ngũ sẽ xem trực tiếp và phản hồi lại tới <strong>{resultInfo.email}</strong>.
+                  </>
+                )}
               </p>
-              <button onClick={() => setSubmitted(false)} className="btn btn-secondary btn-sm">
-                Soạn tin nhắn khác
+              <button onClick={() => setResultInfo(null)} className="btn btn-secondary btn-sm">
+                Gửi phản hồi khác
               </button>
             </div>
           ) : (
@@ -122,6 +152,7 @@ export const ContactPage = () => {
                   placeholder="Nguyễn Văn A"
                   value={fullname}
                   onChange={(e) => setFullname(e.target.value)}
+                  maxLength={120}
                   required
                 />
               </div>
@@ -135,6 +166,7 @@ export const ContactPage = () => {
                   placeholder="name@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  maxLength={160}
                   required
                 />
               </div>
@@ -148,6 +180,7 @@ export const ContactPage = () => {
                   placeholder="Góp ý đề thi / Báo lỗi kỹ thuật"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
+                  maxLength={200}
                 />
               </div>
 
@@ -160,6 +193,7 @@ export const ContactPage = () => {
                   placeholder="Mô tả chi tiết nội dung bạn muốn gửi..."
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
+                  maxLength={3000}
                   required
                 />
               </div>
@@ -168,8 +202,9 @@ export const ContactPage = () => {
                 type="submit"
                 className="btn btn-primary"
                 style={{ width: '100%', padding: '13px', borderRadius: 'var(--radius-md)', fontSize: '0.975rem', marginTop: '8px' }}
+                disabled={loading}
               >
-                <Send size={17} /> Gửi qua Email
+                <Send size={17} /> {loading ? 'Đang gửi phản hồi...' : 'Gửi phản hồi'}
               </button>
             </form>
           )}
