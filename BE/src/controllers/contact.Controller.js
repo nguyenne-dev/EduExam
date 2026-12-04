@@ -63,7 +63,7 @@ const submitContact = async (req, res) => {
     );
 
     // 2. Gửi thông báo về hộp thư quản trị (nếu có cấu hình)
-    const adminReceiver = process.env.CONTACT_RECEIVER_EMAIL || process.env.EMAIL_USER;
+    const adminReceiver = (process.env.CONTACT_RECEIVER_EMAIL || "").trim();
     if (adminReceiver) {
       await sendMail(
         adminReceiver,

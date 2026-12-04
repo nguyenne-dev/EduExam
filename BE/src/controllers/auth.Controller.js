@@ -53,14 +53,36 @@ const sendVerifyMail = async (req, res) => {
     const clientBaseUrl = resolveClientBaseUrl(req);
     const verifyLink = `${clientBaseUrl}/verify?token=${token}`;
 
+    const safeName = String(fullname || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
     const mailSent = await sendMail(
       email,
       "Xác thực tài khoản - EduExam Platform",
       `
-        <h3>Xin chào ${fullname},</h3>
-        <p>Vui lòng nhấn vào liên kết bên dưới để kích hoạt tài khoản EduExam:</p>
-        <p><a href="${verifyLink}">${verifyLink}</a></p>
-        <p>Liên kết có hiệu lực trong 5 phút.</p>
+        <div style="margin:0;padding:24px 16px;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;">
+          <div style="max-width:540px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:28px 30px;">
+            <div style="font-size:16px;font-weight:700;color:#0f172a;padding-bottom:14px;border-bottom:1px solid #e2e8f0;margin-bottom:20px;">
+              EduExam Platform
+            </div>
+            <p style="margin:0 0 12px;font-size:14.5px;font-weight:600;color:#0f172a;">Xin chào ${safeName},</p>
+            <p style="margin:0 0 18px;font-size:14px;line-height:1.65;color:#334155;">
+              Vui lòng nhấn vào nút bên dưới để hoàn tất kích hoạt tài khoản EduExam của bạn:
+            </p>
+            <p style="margin:0 0 18px;">
+              <a href="${verifyLink}" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#0f172a;color:#ffffff;font-size:13.5px;font-weight:600;text-decoration:none;">Kích hoạt tài khoản</a>
+            </p>
+            <p style="margin:0 0 10px;font-size:12.5px;color:#64748b;word-break:break-all;">
+              Nếu nút không hoạt động, hãy mở liên kết sau: <a href="${verifyLink}" style="color:#0284c7;">${verifyLink}</a>
+            </p>
+            <p style="margin:0;font-size:13px;color:#64748b;">
+              Liên kết có hiệu lực trong <strong>5 phút</strong>.
+            </p>
+          </div>
+        </div>
       `
     );
 
@@ -80,7 +102,7 @@ const sendVerifyMail = async (req, res) => {
       });
     }
 
-    // Fallback an toàn khi môi trường deploy (vd: Render free tier) chặn cổng SMTP
+    // Kích hoạt tài khoản nếu không gửi được email xác thực
     const newUser = new User({
       fullname,
       email,
@@ -366,14 +388,36 @@ const sendResetPasswordEmail = async (req, res) => {
     const clientBaseUrl = resolveClientBaseUrl(req);
     const resetLink = `${clientBaseUrl}/reset-password?token=${token}`;
 
+    const safeName = String(existing.fullname || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
     const sent = await sendMail(
       email,
-      "Reset your password - EduExam Platform",
+      "Đặt lại mật khẩu - EduExam Platform",
       `
-        <h3>Xin chào ${existing.fullname},</h3>
-        <p>Nhấn vào liên kết bên dưới để đặt lại mật khẩu của bạn:</p>
-        <p><a href="${resetLink}">${resetLink}</a></p>
-        <p>Liên kết có hiệu lực trong 15 phút.</p>
+        <div style="margin:0;padding:24px 16px;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;">
+          <div style="max-width:540px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:28px 30px;">
+            <div style="font-size:16px;font-weight:700;color:#0f172a;padding-bottom:14px;border-bottom:1px solid #e2e8f0;margin-bottom:20px;">
+              EduExam Platform
+            </div>
+            <p style="margin:0 0 12px;font-size:14.5px;font-weight:600;color:#0f172a;">Xin chào ${safeName},</p>
+            <p style="margin:0 0 18px;font-size:14px;line-height:1.65;color:#334155;">
+              Chúng tôi đã nhận được yêu cầu đặt lại mật khẩu cho tài khoản EduExam của bạn. Vui lòng nhấn vào nút bên dưới để tạo mật khẩu mới:
+            </p>
+            <p style="margin:0 0 18px;">
+              <a href="${resetLink}" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#0f172a;color:#ffffff;font-size:13.5px;font-weight:600;text-decoration:none;">Đặt lại mật khẩu</a>
+            </p>
+            <p style="margin:0 0 10px;font-size:12.5px;color:#64748b;word-break:break-all;">
+              Nếu nút không hoạt động, hãy mở liên kết sau: <a href="${resetLink}" style="color:#0284c7;">${resetLink}</a>
+            </p>
+            <p style="margin:0;font-size:13px;color:#64748b;">
+              Liên kết có hiệu lực trong <strong>15 phút</strong>.
+            </p>
+          </div>
+        </div>
       `
     );
 
